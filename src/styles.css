@@ -492,9 +492,16 @@ p {
   color: var(--rojo);
 }
 
+/* Sin esto los hijos del grid conservan min-width:auto y empujan hacia afuera. */
+.agenda-item button > * {
+  min-width: 0;
+}
+
 .agenda-cuerpo {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .agenda-cuerpo strong {
@@ -1590,18 +1597,31 @@ p {
 }
 
 @media (max-width: 780px) {
+  /* Una sola columna: la fecha en mono no entra al lado del texto y desbordaba. */
   .agenda-item button {
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem 1rem;
-    padding: 0.9rem 1.1rem;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding: 1rem 1.1rem;
   }
 
   .agenda-cd {
-    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 0.22rem 0.6rem;
+    border-radius: 100px;
+    background: var(--capa-alta);
+  }
+
+  .agenda-item--cerca .agenda-cd {
+    background: var(--ambar-suave);
+  }
+
+  .agenda-item--hoy .agenda-cd {
+    background: var(--rojo-suave);
   }
 
   .agenda-item time {
-    text-align: right;
+    white-space: normal;
+    text-align: left;
   }
 
   .datos > div {
