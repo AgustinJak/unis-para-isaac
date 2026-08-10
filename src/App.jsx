@@ -7,6 +7,7 @@ import Card from './components/Card.jsx'
 import Detalle from './components/Detalle.jsx'
 import Comparativa from './components/Comparativa.jsx'
 import Checklist from './components/Checklist.jsx'
+import Nav from './components/Nav.jsx'
 
 const FILTROS = [
   { id: 'todas', label: 'Todas', test: () => true },
@@ -38,8 +39,10 @@ export default function App() {
     <div className="app">
       <div className="grano" aria-hidden="true" />
 
+      <Nav />
+
       {/* ---------------------------------------------------------------- */}
-      <header className="hero">
+      <header className="hero" id="inicio">
         <div className="contenedor">
           <p className="kicker">
             <span className="punto" /> Para Isaac · relevado el {RELEVAMIENTO}
@@ -72,7 +75,7 @@ export default function App() {
       </header>
 
       {/* ---------------------------------------------------------------- */}
-      <section className="seccion agenda-seccion">
+      <section className="seccion agenda-seccion" id="agenda">
         <div className="contenedor">
           <div className="seccion-head">
             <h2>Lo urgente primero</h2>
@@ -138,7 +141,7 @@ export default function App() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      <section className="seccion">
+      <section className="seccion" id="comparativa">
         <div className="contenedor">
           <div className="seccion-head">
             <h2>Comparativa rápida</h2>
@@ -149,7 +152,7 @@ export default function App() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      <section className="seccion">
+      <section className="seccion" id="recomendacion">
         <div className="contenedor">
           <div className="recomendacion">
             <h2>{recomendacion.titulo}</h2>
@@ -161,7 +164,7 @@ export default function App() {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      <section className="seccion">
+      <section className="seccion" id="checklist">
         <div className="contenedor">
           <Checklist />
         </div>
